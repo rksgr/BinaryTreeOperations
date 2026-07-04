@@ -21,10 +21,11 @@ public class Main {
 //    Function to print children of each node
     static void printChildren(Node node){
         if(node != null){
-            System.out.println(node.data);
+            System.out.println(node.data + "->");
             for(Node child:node.children){
                 System.out.print(child.data + " ");
             }
+            System.out.println();
         }
         for(Node child: node.children){
             printChildren(child);
@@ -41,12 +42,14 @@ public class Main {
         Node n3 = new Node(3);
         Node n4 = new Node(4);
         Node n5 = new Node(5);
+        Node n6 = new Node(6);
 
         // constructing tree
         addChild(root,n2);
         addChild(root,n3);
         addChild(n2,n4);
         addChild(n2,n5);
+        addChild(n3,n6);
 
         System.out.println("Parents of each node: ");
         printParents(root,null);
