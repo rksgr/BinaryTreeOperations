@@ -23,7 +23,7 @@ public class Main {
         if(node != null){
             System.out.println(node.data);
             for(Node child:node.children){
-                System.out.println(child.data + " ");
+                System.out.print(child.data + " ");
             }
         }
         for(Node child: node.children){
@@ -35,7 +35,24 @@ public class Main {
 
 
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+        // creating nodes
+        Node root = new Node(1);
+        Node n2 = new Node(2);
+        Node n3 = new Node(3);
+        Node n4 = new Node(4);
+        Node n5 = new Node(5);
+
+        // constructing tree
+        addChild(root,n2);
+        addChild(root,n3);
+        addChild(n2,n4);
+        addChild(n2,n5);
+
+        System.out.println("Parents of each node: ");
+        printParents(root,null);
+
+        System.out.println("Children of each node: ");
+        printChildren(root);
     }
 }
 class Node{
